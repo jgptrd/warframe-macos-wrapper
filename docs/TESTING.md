@@ -58,7 +58,8 @@ Record for each backend:
 - [x] `tools/status.sh` shows engine, backend, game data size and launcher log
 - [x] `tools/renderer.sh d3dmetal` / `dxmt` switch the setting
 - [x] The switched backend is really used on the next launch (D3DMetal, 2026-11-20: `D3DMetal.framework` mapped in `Warframe.x64.exe`)
-- [ ] `./uninstall.sh` moves the app to the Trash (skipped for now: needs a throwaway install)
+- [x] `./uninstall.sh` moves the app to the Trash (2026-12-02: removed the throwaway
+      "Warframe test" app from the Setup test; the real app was left untouched)
 - [x] `./uninstall.sh --delete` removes it
 - [x] `./uninstall.sh` refuses an app not built by `install.sh` without `--force`
 - [x] Mole clean with the whitelist leaves the running launcher and game data intact
