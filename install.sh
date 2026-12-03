@@ -18,6 +18,7 @@ Usage: ./install.sh [options]
   --dir DIR          Folder for the app (default: $APP_DIR)
   --msi FILE         Use a Warframe.msi you already downloaded from warframe.com
   --renderer R       Graphics backend: dxmt (default) or d3dmetal
+  --hud              Show the FPS counter (Metal HUD); off by default
   --skip-installer   Only build the wrapper; don't install Warframe (for testing)
   --launch           Open the app when the install finishes
   -y, --yes          Don't ask for confirmation
@@ -27,6 +28,7 @@ EOF
 
 MSI_FILE=""
 RENDERER="dxmt"
+HUD=0
 SKIP_INSTALLER=0
 LAUNCH=0
 ASSUME_YES=0
@@ -37,6 +39,7 @@ while [ $# -gt 0 ]; do
     --dir)            APP_DIR="${2:?--dir needs a value}"; shift 2 ;;
     --msi)            MSI_FILE="${2:?--msi needs a file}"; shift 2 ;;
     --renderer)       RENDERER="${2:?--renderer needs a value}"; shift 2 ;;
+    --hud)            HUD=1; shift ;;
     --skip-installer) SKIP_INSTALLER=1; shift ;;
     --launch)         LAUNCH=1; shift ;;
     -y|--yes)         ASSUME_YES=1; shift ;;
@@ -169,6 +172,8 @@ fi
 step "Applying settings"
 set_renderer "$RENDERER"
 ok "Graphics: $(renderer_label "$RENDERER")"
+plist_set_int METAL_HUD "$HUD"
+[ "$HUD" = 1 ] && ok "FPS counter (Metal HUD) on"
 if set_launcher_dx "$(launcher_dx_for "$RENDERER")" >>"$INSTALL_LOG" 2>&1; then
   ok "Launcher set to DirectX $([ "$(launcher_dx_for "$RENDERER")" = 1 ] && echo 12 || echo 11)"
 else

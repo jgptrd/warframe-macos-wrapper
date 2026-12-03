@@ -13,6 +13,10 @@
 - `install.sh` presets the launcher's DirectX version and starts the game in borderless
   fullscreen (exclusive fullscreen loops on DXMT).
 - `tools/status.sh`: engine, backend, game data size and launcher log.
+- `Setup Warframe.command`: double-click setup that asks name, graphics backend and
+  FPS counter in macOS dialogs (Spanish or English) and runs the installer.
+- `tools/hud.sh`: turn the in-game FPS counter (Metal HUD) on or off; `install.sh --hud`
+  turns it on at install time (off by default).
 - READMEs: screenshot of the launcher running on macOS (`docs/images/launcher.png`).
 - `uninstall.sh`: moves the app to the Trash (or `--delete`), optional cache purge.
 - `tools/watch-log.sh`: follows the game's `EE.log` live, filtered to graphics,

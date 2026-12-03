@@ -45,6 +45,14 @@ Nothing from Digital Extremes, Apple or Sikarugir is stored in this repository.
 
 ## Install
 
+**The easy way:** [download the project](https://github.com/jgptrd/warframe-macos-wrapper/archive/refs/heads/main.zip),
+unzip it and double-click **`Setup Warframe.command`**. It asks everything in
+normal macOS dialogs (name, graphics, FPS counter) and then installs. If macOS
+says it can't open a file downloaded from the internet, right-click the file and
+choose **Open** once.
+
+**From the terminal:**
+
 ```bash
 git clone https://github.com/jgptrd/warframe-macos-wrapper.git
 cd warframe-macos-wrapper
@@ -60,6 +68,7 @@ Useful options (`./install.sh --help` lists all):
 |---|---|
 | `--msi ~/Downloads/Warframe.msi` | Use an installer you already downloaded |
 | `--renderer d3dmetal` | Start with Apple's D3DMetal instead of DXMT |
+| `--hud` | Show an FPS counter in the game (off by default) |
 | `--name "Warframe 2"` | Build a second copy |
 | `--launch` | Open the app when done |
 
@@ -80,6 +89,7 @@ tools/renderer.sh dxmt
 
 ```bash
 tools/status.sh              # engine, backend, download size, last launcher log lines
+tools/hud.sh on              # show the FPS counter (Metal HUD); "off" hides it
 tools/watch-log.sh           # follow the game's log live while playing (--all for every line);
                              # also saves the full log, which the game overwrites on each launch
 ./uninstall.sh               # moves Warframe.app (and the game data inside it) to the Trash

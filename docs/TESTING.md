@@ -61,6 +61,11 @@ Record for each backend:
 - [x] `./uninstall.sh --delete` removes it
 - [x] `./uninstall.sh` refuses an app not built by `install.sh` without `--force`
 - [x] Mole clean with the whitelist leaves the running launcher and game data intact
+- [x] `tools/hud.sh` turns the FPS counter off and on (2026-12-02, cycled on the M4 app)
+- [ ] `Setup Warframe.command` end to end on a clean Mac (2026-12-02: the dialog flow was
+      exercised with simulated answers in both languages and all generated AppleScripts
+      compile; a real double-click install is pending)
+- [ ] `install.sh --hud` shows the counter on a fresh install
 
 ## 4. Open questions
 
@@ -95,3 +100,8 @@ Record for each backend:
       Done 2026-11-20: `install.sh` writes a starter `EE.cfg` with Borderless if none exists. Not yet tested on a
       fresh install (the game must accept the partial file and fill in the rest).
 - [ ] Is the `+loaddll` Wine debug channel in the template worth turning off for performance?
+- [x] The "AVX-support detected without OS-Support for XSAVE!" warning (every session):
+      Sikarugir's launcher already sets `ROSETTA_ADVERTISE_AVX=1`, and a CPUID probe under
+      Rosetta (2026-12-02, macOS 15.7.7) shows why the game still refuses AVX: with the flag,
+      `AVX/AVX2/FMA=1` but `XSAVE/OSXSAVE=0`, and Warframe checks those first. A Rosetta
+      limitation, not a wrapper setting; harmless. Re-test on the M2 Pro (macOS 27.2).
