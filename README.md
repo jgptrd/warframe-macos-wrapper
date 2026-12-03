@@ -13,10 +13,10 @@ engine built from CodeWeavers' open-source CrossOver code.
 
 *The Windows launcher running on a Mac mini M4 (macOS 15.7.7). Artwork © Digital Extremes.*
 
-> **Status: work in progress, not released.** The full install works on an M2 Pro
-> (macOS 27.2) and an M4 Mac mini (macOS 15.7.7). On the M4, the game logs in, loads
-> the orbiter and completes missions with DXMT at a steady 60 FPS on Medium settings.
-> D3DMetal is not play-tested yet. See [docs/TESTING.md](docs/TESTING.md).
+> **Status:** every test passes on an M4 Mac mini (macOS 15.7.7): full install,
+> login, and missions at a steady 60 FPS on Medium settings with DXMT, the default.
+> D3DMetal (DirectX 11 and 12) is play-tested too. The wrapper also builds on an
+> M2 Pro (macOS 27.2). Results in [docs/TESTING.md](docs/TESTING.md).
 
 > **Made with AI.** The scripts and documentation in this repository were written
 > with the help of an AI coding assistant ([Claude Code](https://claude.com/claude-code)
@@ -108,7 +108,8 @@ right exclusions automatically.
 ## How it works
 
 See [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) for the full process and the layout
-inside the app, and [docs/TESTING.md](docs/TESTING.md) for the test checklist.
+inside the app, and [docs/TESTING.md](docs/TESTING.md) for the test results and
+the defaults chosen from them.
 
 ## Credits and licenses
 

@@ -2,6 +2,11 @@
 
 ## [Unreleased] — 0.1.0
 
+### Changed
+- `docs/TESTING.md` is now a public test-results page (what was tested, the numbers,
+  and the defaults chosen from them); the working checklist served its purpose and
+  every item passed. The "work in progress" banner is gone from both READMEs.
+
 ### Added
 - `install.sh`: builds `Warframe.app` from Sikarugir template 1.0.27 and the
   CrossOver 24.0.7-based engine `WS12WineCX24.0.7_7` (pinned, SHA-256 verified),

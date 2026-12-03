@@ -13,10 +13,10 @@ un motor de Wine compilado del código abierto de CrossOver de CodeWeavers.
 
 *El launcher de Windows en un Mac mini M4 (macOS 15.7.7). Arte © Digital Extremes.*
 
-> **Estado: en desarrollo, sin versión publicada.** La instalación completa funciona
-> en una M2 Pro (macOS 27.2) y una Mac mini M4 (macOS 15.7.7). En la M4 el juego inicia
-> sesión, carga el orbitador y completa misiones con DXMT a 60 FPS estables en calidad
-> media. D3DMetal todavía no se ha probado jugando. Ver
+> **Estado:** todas las pruebas pasan en una Mac mini M4 (macOS 15.7.7): instalación
+> completa, inicio de sesión y misiones a 60 FPS estables en calidad media con DXMT,
+> el predeterminado. D3DMetal (DirectX 11 y 12) también está probado jugando. El
+> wrapper también se construye en una M2 Pro (macOS 27.2). Resultados en
 > [docs/TESTING.md](docs/TESTING.md).
 
 > **Hecho con IA.** Los scripts y la documentación de este repositorio se escribieron
@@ -109,7 +109,8 @@ las exclusiones solo.
 ## Cómo funciona
 
 Lee [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) para el proceso completo y
-[docs/TESTING.md](docs/TESTING.md) para la lista de pruebas.
+[docs/TESTING.md](docs/TESTING.md) para los resultados de las pruebas y los valores
+por defecto elegidos a partir de ellas.
 
 ## Créditos y licencias
 
