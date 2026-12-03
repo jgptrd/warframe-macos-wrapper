@@ -44,19 +44,47 @@ BTN=$(dlg "button returned of (display dialog \"$(t \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Mostrar' 'Show')\", \"$(t 'Ocultar' 'Hide')\"} \
   default button 3)") || bye
 HUD_FLAG=""; [ "$BTN" = "$(t 'Mostrar' 'Show')" ] && HUD_FLAG="--hud"
+HUD_LABEL="$BTN"
 
-# 5. Confirm and run
+# 5. Official installer: the user downloads it from warframe.com and picks the file.
+BTN=$(dlg "button returned of (display dialog \"$(t \
+  'El instalador se descarga de la web oficial de Warframe.\n\nSi aún no lo tienes: pulsa Abrir warframe.com, descarga el instalador para PC (Warframe.msi) y vuelve a esta ventana.' \
+  'The installer is downloaded from the official Warframe website.\n\nIf you do not have it yet: click Open warframe.com, download the PC installer (Warframe.msi) and come back to this window.')\" \
+  with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Abrir warframe.com' 'Open warframe.com')\", \"$(t 'Ya lo tengo' 'I have it')\"} \
+  default button 2 with icon note)") || bye
+if [ "$BTN" = "$(t 'Abrir warframe.com' 'Open warframe.com')" ]; then
+  open "https://www.warframe.com/download"
+  dlg "display dialog \"$(t \
+    'Cuando termine la descarga en el navegador, pulsa Continuar y elige el archivo descargado.' \
+    'When the download finishes in the browser, click Continue and pick the downloaded file.')\" \
+    with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Continuar' 'Continue')\"} \
+    default button 2" >/dev/null || bye
+fi
+MSI=$(dlg "POSIX path of (choose file with prompt \"$(t \
+  'Elige el instalador oficial (Warframe.msi)' 'Pick the official installer (Warframe.msi)')\" \
+  default location (path to downloads folder))") || bye
+case "$MSI" in
+  *.msi) ;;
+  *) dlg "display dialog \"$(t \
+       'Ese archivo no es el instalador: debe ser el Warframe.msi de warframe.com.' \
+       'That file is not the installer: it must be the Warframe.msi from warframe.com.')\" \
+       with title \"$TITLE\" buttons {\"OK\"} default button 1 with icon stop" >/dev/null || true
+     bye ;;
+esac
+
+# 6. Confirm and run
 dlg "display dialog \"$(t 'Listo para instalar:' 'Ready to install:')\n\n\
 $(t 'Nombre' 'Name'): $NAME.app\n\
 $(t 'Gráficos' 'Graphics'): $RENDERER\n\
-FPS: $BTN\n\n$(t \
+FPS: $HUD_LABEL\n\
+$(t 'Instalador' 'Installer'): $(basename "$MSI")\n\n$(t \
   'La descarga del juego tarda; puedes seguir el avance en esta ventana de Terminal.' \
   'The game download takes a while; follow the progress in this Terminal window.')\" \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Instalar' 'Install')\"} \
   default button 2 with icon caution" >/dev/null || bye
 
 # shellcheck disable=SC2086  # HUD_FLAG is one optional flag
-./install.sh --yes --launch --name "$NAME" --renderer "$RENDERER" $HUD_FLAG
+./install.sh --yes --launch --name "$NAME" --renderer "$RENDERER" --msi "$MSI" $HUD_FLAG
 
 dlg "display dialog \"$(t \
   'Instalación terminada. El launcher de Warframe se abrirá para descargar el juego.' \

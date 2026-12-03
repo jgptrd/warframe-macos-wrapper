@@ -12,7 +12,8 @@ No release (v0.1.0) until every **Required** item passes on a real Mac.
 ## 1. Install (Required)
 
 - [x] `./install.sh` on a Mac with no previous wrapper completes all steps (Mac mini M4, macOS 15.7.7)
-- [ ] `--msi` with a local installer works (skipped for now: needs a second install)
+- [x] `--msi` with a local installer works (2026-12-02: `Setup Warframe.command` built a second
+      app on the M4 from a Warframe.msi downloaded by hand from warframe.com)
 - [x] Re-running uses the cached template and engine ("already downloaded")
 - [x] Refuses to overwrite an existing app
 - [x] Wrapper build, prefix creation and settings (`--skip-installer`, 1 min 35 s)
@@ -62,9 +63,9 @@ Record for each backend:
 - [x] `./uninstall.sh` refuses an app not built by `install.sh` without `--force`
 - [x] Mole clean with the whitelist leaves the running launcher and game data intact
 - [x] `tools/hud.sh` turns the FPS counter off and on (2026-12-02, cycled on the M4 app)
-- [ ] `Setup Warframe.command` end to end on a clean Mac (2026-12-02: the dialog flow was
-      exercised with simulated answers in both languages and all generated AppleScripts
-      compile; a real double-click install is pending)
+- [x] `Setup Warframe.command` end to end (2026-12-02, M4: double-click, dialogs, download of
+      the official installer from warframe.com, file picker and a full second install worked;
+      the dialog flow is also exercised with simulated answers in both languages)
 - [ ] `install.sh --hud` shows the counter on a fresh install
 
 ## 4. Open questions

@@ -47,7 +47,8 @@ Nothing from Digital Extremes, Apple or Sikarugir is stored in this repository.
 
 **The easy way:** [download the project](https://github.com/jgptrd/warframe-macos-wrapper/archive/refs/heads/main.zip),
 unzip it and double-click **`Setup Warframe.command`**. It asks everything in
-normal macOS dialogs (name, graphics, FPS counter) and then installs. If macOS
+normal macOS dialogs (name, graphics, FPS counter), sends you to warframe.com to
+download the official installer yourself, and then installs. If macOS
 says it can't open a file downloaded from the internet, right-click the file and
 choose **Open** once.
 
