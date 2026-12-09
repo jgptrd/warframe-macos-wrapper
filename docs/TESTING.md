@@ -9,7 +9,7 @@ page records what was tested, the results, and the defaults chosen from them.
 
 | Mac | macOS | Role |
 |---|---|---|
-| Mac mini M4 (10-core GPU, 16 GB) | 15.7.7 | Full test machine: everything below ran here (2026-11-18 to 2026-12-02) |
+| Mac mini M4 (10-core GPU, 16 GB) | 15.7.7 | Full test machine: everything below ran here (2026-11-18 to 2026-12-09) |
 | MacBook Pro M2 Pro | 27.2 | Wrapper build and script tests only; the game was not play-tested here |
 
 ## What was tested and passed
@@ -22,8 +22,10 @@ double-click: dialogs in Spanish and English, the official installer downloaded 
 the user from warframe.com, file picker, full second install.
 
 **Game.** Full ~40 GB download; login; orbiter; missions with audio; Cmd+Tab;
-windowed mode and live resolution changes; quit and reopen; a game update through
-the launcher (2026-11-19). Backends: DXMT (DirectX 11) and D3DMetal (DirectX 11
+windowed mode and live resolution changes; quit and reopen; game updates through
+the launcher (2026-11-19, and a ~3.3 GB one on 2026-12-09 to build 2026.12.08 —
+verified in the logs: launcher finished cleanly and the game relaunched on DXMT,
+DirectX 11, borderless, with zero graphics errors). Backends: DXMT (DirectX 11) and D3DMetal (DirectX 11
 and 12), each confirmed really in use by inspecting the game process.
 
 **Tools.** `tools/status.sh`, `tools/renderer.sh` (switch verified on the next
