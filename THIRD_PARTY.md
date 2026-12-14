@@ -1,8 +1,9 @@
 # Third-party components
 
-This repository contains only original scripts and documentation (MIT, see `LICENSE`).
-None of the components below are stored here. `install.sh` downloads them from
-their authors at install time, on the user's own Mac.
+This repository contains only original scripts and documentation (MIT, see `LICENSE`),
+plus one third-party image: the Warframe Lotus logo (`assets/Warframe.icns`), used
+as the app icon. None of the other components below are stored here. `install.sh`
+downloads them from their authors at install time, on the user's own Mac.
 
 | Component | Author | License | How it is obtained |
 |---|---|---|---|
@@ -13,6 +14,7 @@ their authors at install time, on the user's own Mac.
 | MoltenVK | Khronos Group | Apache-2.0 | Bundled in the Sikarugir template |
 | D3DMetal | Apple Inc. | Apple license (Game Porting Toolkit); not for commercial ports | Bundled in the Sikarugir template; only enabled by the user |
 | Warframe, its installer and launcher | Digital Extremes Ltd. | Proprietary; Warframe is a trademark of Digital Extremes | The installer is downloaded by the user from warframe.com (`Setup Warframe.command`) or from `content.warframe.com` (`install.sh`); the game itself by the official launcher |
+| Warframe Lotus logo (`assets/Warframe.icns`) | Digital Extremes Ltd. | Warframe and the Warframe logo are trademarks of Digital Extremes Ltd.; used non-commercially as this fan project's app icon | Stored in this repository; `install.sh` copies it into the wrapper as the app icon |
 
 ## Optional integrations
 

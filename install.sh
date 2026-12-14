@@ -180,6 +180,10 @@ else
   warn "Could not preset the launcher's DirectX setting; choose it in the launcher settings."
 fi
 preset_borderless && ok "Game starts in borderless fullscreen"
+if [ -f "$ROOT/assets/Warframe.icns" ]; then
+  cp "$ROOT/assets/Warframe.icns" "$APP_CONTENTS/Resources/Configure.icns" &&
+    touch "$APP_PATH" && ok "App icon: Warframe Lotus"
+fi
 mole_protect
 
 echo

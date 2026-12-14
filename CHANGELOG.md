@@ -23,6 +23,9 @@
   downloads the official installer themselves, and runs the install with it.
 - `tools/hud.sh`: turn the in-game FPS counter (Metal HUD) on or off; `install.sh --hud`
   turns it on at install time (off by default).
+- `assets/Warframe.icns`: the Warframe Lotus logo as the app icon (transparent
+  background, all macOS sizes); `install.sh` applies it to the wrapper. See
+  `THIRD_PARTY.md` for the trademark notice.
 - READMEs: screenshot of the launcher running on macOS (`docs/images/launcher.png`).
 - `uninstall.sh`: moves the app to the Trash (or `--delete`), optional cache purge.
 - `tools/watch-log.sh`: follows the game's `EE.log` live, filtered to graphics,
