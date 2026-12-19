@@ -23,7 +23,7 @@ MSI_URL="https://content.warframe.com/dl/Warframe.msi"
 # --- Locations -----------------------------------------------------------------
 # Same cache folders Sikarugir Creator uses, so both tools share downloads.
 SIKARUGIR_SUPPORT="$HOME/Library/Application Support/Sikarugir"
-APP_DIR="${WFW_APP_DIR:-$HOME/Applications/Sikarugir}"
+APP_DIR="${WFW_APP_DIR:-$HOME/Applications/GameBridge}"
 APP_NAME="${WFW_APP_NAME:-Warframe}"
 
 MIN_MACOS="14.6"   # Sikarugir template minimum

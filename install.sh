@@ -192,7 +192,7 @@ if [ "$SKIP_INSTALLER" = 0 ]; then
   cat <<EOF
 
 Next:
-  1. Open $APP_NAME.app (Finder → your home folder → Applications → Sikarugir).
+  1. Open $APP_NAME.app (Finder → your home folder → Applications → GameBridge).
   2. In the launcher, accept the default install folder and let it download the game.
   3. The launcher is already set to the right DirectX version and the game to
      borderless fullscreen. Avoid exclusive fullscreen (it loops on DXMT).

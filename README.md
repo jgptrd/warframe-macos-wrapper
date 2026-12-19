@@ -60,7 +60,7 @@ cd warframe-macos-wrapper
 ./install.sh
 ```
 
-Then open **Warframe.app** (Finder → your home folder → Applications → Sikarugir),
+Then open **Warframe.app** (Finder → your home folder → Applications → GameBridge),
 accept the launcher's default install folder, and let it download the game.
 
 Useful options (`./install.sh --help` lists all):

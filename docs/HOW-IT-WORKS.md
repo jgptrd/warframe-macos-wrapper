@@ -29,7 +29,7 @@ that exact source, plus the DXMT and D3DMetal integration.
    the digest GitHub publishes for the release asset.
 3. **Assemble the app.** Extract the template (`Template-1.0.27.app`), extract the
    engine (`wswine.bundle`), move the engine to `Contents/SharedSupport/wine`, move the
-   app to `~/Applications/Sikarugir/Warframe.app`, and set `CFBundleName`. Sikarugir's
+   app to `~/Applications/GameBridge/Warframe.app`, and set `CFBundleName`. Sikarugir's
    launcher assigns its own `CFBundleIdentifier` on first run (`com.sikarugir.<Name><n>`).
    The marker keys `WFWVersion` and `WFWEngine` are added so the other scripts can
    recognize apps built by this project.
@@ -88,7 +88,7 @@ Logs worth knowing:
 The engine's binaries load libraries from the template, so set both variables:
 
 ```bash
-APP=~/Applications/Sikarugir/Warframe.app/Contents
+APP=~/Applications/GameBridge/Warframe.app/Contents
 export WINEPREFIX="$APP/SharedSupport/prefix"
 export DYLD_FALLBACK_LIBRARY_PATH="$APP/Frameworks:/usr/lib"
 "$APP/SharedSupport/wine/bin/wine" winecfg
