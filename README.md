@@ -91,6 +91,7 @@ tools/renderer.sh dxmt
 ```bash
 tools/status.sh              # engine, backend, download size, last launcher log lines
 tools/hud.sh on              # show the FPS counter (Metal HUD); "off" hides it
+tools/firewall.sh allow        # permanent firewall rule: no more "accept incoming connections?" dialogs
 tools/watch-log.sh           # follow the game's log live while playing (--all for every line);
                              # also saves the full log, which the game overwrites on each launch
 ./uninstall.sh               # moves Warframe.app (and the game data inside it) to the Trash

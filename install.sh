@@ -185,6 +185,9 @@ if [ -f "$ROOT/assets/Warframe.icns" ]; then
     touch "$APP_PATH" && ok "App icon: Warframe Lotus"
 fi
 mole_protect
+if ! "$ROOT/tools/firewall.sh" allow --name "$APP_NAME" --dir "$APP_DIR"; then
+  true  # declined or failed: the game still runs, macOS will just ask
+fi
 
 echo
 printf '%sDone.%s %s\n' "$C_GRN" "$C_OFF" "$APP_PATH"

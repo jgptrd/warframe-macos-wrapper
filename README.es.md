@@ -92,6 +92,7 @@ tools/renderer.sh dxmt
 ```bash
 tools/status.sh              # motor, gráficos, tamaño descargado, últimas líneas del launcher
 tools/hud.sh on              # muestra el contador de FPS (Metal HUD); "off" lo oculta
+tools/firewall.sh allow        # regla permanente del firewall: adiós al diálogo de "conexiones entrantes"
 tools/watch-log.sh           # sigue el registro del juego en vivo mientras juegas (--all para ver todo);
                              # también guarda el registro completo, que el juego borra al iniciar
 ./uninstall.sh               # manda Warframe.app (con el juego dentro) a la Papelera
