@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — 0.1.0
+## 0.1.0 — 2026-12-31
 
 ### Changed
 - Sikarugir template pinned at 1.0.31 (was 1.0.27): newer DXMT/D3DMetal/MoltenVK

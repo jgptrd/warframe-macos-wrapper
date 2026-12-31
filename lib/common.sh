@@ -2,7 +2,7 @@
 # Shared settings and helpers, sourced by install.sh, uninstall.sh and tools/*.sh.
 # Written for the bash 3.2 that ships with macOS (no associative arrays, no mapfile).
 
-WFW_VERSION="0.1.0-dev"
+WFW_VERSION="0.1.0"
 
 # --- Pinned upstream components ------------------------------------------------
 # Downloaded from Sikarugir's official GitHub releases at install time. They are
