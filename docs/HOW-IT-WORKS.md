@@ -102,10 +102,11 @@ Sikarugir's launcher also accepts `WSS-winecfg`, `WSS-regedit`, `WSS-cmd`,
 
 - **AVX:** the wrapper already launches the game with `ROSETTA_ADVERTISE_AVX=1` (it is
   built into Sikarugir's launcher binary), so Rosetta advertises AVX/AVX2/FMA to the game.
-  Warframe still logs "AVX-support detected without OS-Support for XSAVE!" and falls back
-  to SSE code, because Rosetta on macOS 15 does not set the XSAVE/OSXSAVE CPUID bits the
-  game checks first (verified with a CPUID probe: `AVX=1` but `OSXSAVE=0`). Nothing to fix
-  in the wrapper; the warning is harmless. Worth re-testing on newer macOS.
+  On macOS 15 Warframe still logged "AVX-support detected without OS-Support for XSAVE!"
+  and fell back to SSE, because Rosetta did not set the XSAVE/OSXSAVE CPUID bits the game
+  checks first (CPUID probe: `AVX=1` but `OSXSAVE=0`). On macOS 27 Rosetta sets them
+  (`OSXSAVE=1`, `XCR0=0x7`), the warning is gone and the game lists AVX/AVX2/FMA3 among
+  the processor features it uses. Nothing to configure in the wrapper on either OS.
 
 - DXMT keeps its own shader cache outside the app, in macOS's per-user cache folder
   (`$(getconf DARWIN_USER_CACHE_DIR)dxmt/Warframe.x64.exe/`, about 170 MB after a few sessions), so

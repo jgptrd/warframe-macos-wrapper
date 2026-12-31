@@ -3,6 +3,11 @@
 ## [Unreleased] — 0.1.0
 
 ### Changed
+- Sikarugir template pinned at 1.0.31 (was 1.0.27): newer DXMT/D3DMetal/MoltenVK
+  translators, verified by building and running a wrapper on macOS 27.3.
+- AVX notes in `docs/TESTING.md` and `docs/HOW-IT-WORKS.md` updated: from macOS 27
+  Rosetta exposes XSAVE/OSXSAVE, so the game now uses AVX/AVX2/FMA3 (verified in
+  its log; on macOS 15 it fell back to SSE with a harmless warning).
 - `docs/TESTING.md` is now a public test-results page (what was tested, the numbers,
   and the defaults chosen from them); the working checklist served its purpose and
   every item passed. The "work in progress" banner is gone from both READMEs.

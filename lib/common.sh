@@ -7,9 +7,9 @@ WFW_VERSION="0.1.0-dev"
 # --- Pinned upstream components ------------------------------------------------
 # Downloaded from Sikarugir's official GitHub releases at install time. They are
 # never redistributed by this project. Hashes match GitHub's published digests.
-TEMPLATE_NAME="Template-1.0.27"
+TEMPLATE_NAME="Template-1.0.31"
 TEMPLATE_URL="https://github.com/Sikarugir-App/Template/releases/download/v1.0/${TEMPLATE_NAME}.tar.xz"
-TEMPLATE_SHA256="dd0778f7b553d63df9b0f4e2cda3f3c6c005aabb75588c84d604afe80cdedbb9"
+TEMPLATE_SHA256="39f8d3ee1bfbb6f106cddef7a6106159b49d4ac5427e7f138f1284e7091a81f5"
 
 # Wine engine built from CodeWeavers' open-source CrossOver 24.0.7 tree.
 ENGINE_NAME="WS12WineCX24.0.7_7"

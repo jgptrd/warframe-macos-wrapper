@@ -65,10 +65,12 @@ macOS's per-user cache folder) and loading screens.
 | **Wine's `+loaddll` debug channel kept** | It only prints when a DLL loads (mostly at startup), so it has no measurable in-game cost, and it is what shows which renderer DLLs were really loaded |
 
 Also verified: the wrapper already advertises AVX to the game
-(`ROSETTA_ADVERTISE_AVX=1` is built into Sikarugir's launcher), but Rosetta on
-macOS 15 does not expose the XSAVE/OSXSAVE CPUID bits, so Warframe correctly
-declines AVX and logs a harmless warning at startup. Nothing to configure; worth
-re-testing on newer macOS.
+(`ROSETTA_ADVERTISE_AVX=1` is built into Sikarugir's launcher). On macOS 15
+Rosetta did not expose the XSAVE/OSXSAVE CPUID bits, so Warframe declined AVX
+with a harmless startup warning. Re-tested on macOS 27.3 (2026-12-31): Rosetta
+now exposes XSAVE/OSXSAVE too (CPUID probe: `XCR0=0x7`, YMM enabled), the
+warning is gone and the game reports AVX/AVX2/FMA3 in use. Nothing to
+configure either way.
 
 ## Known limits
 
