@@ -15,15 +15,25 @@ un motor de Wine compilado del código abierto de CrossOver de CodeWeavers.
 
 ## Instalar
 
-1. Descarga **`Start-Warframe-Setup.zip`** del
-   [último release](https://github.com/jgptrd/warframe-macos-wrapper/releases/latest)
-   y ábrelo: contiene un solo archivo, `Start Warframe Setup.command`.
-2. Clic derecho sobre ese archivo y elige **Abrir** (hace falta una vez: el archivo
-   no está notarizado por Apple).
-3. Responde los diálogos (nombre, gráficos, contador de FPS). El asistente baja los
-   scripts del proyecto (verificados por checksum), te manda a warframe.com a
-   descargar tú mismo el instalador oficial, y construye **Warframe.app**. Al
-   abrirla, el launcher oficial descarga el juego (~40 GB).
+Abre **Terminal** (Cmd+Espacio, escribe "Terminal"), pega esta línea y dale Enter:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://github.com/jgptrd/warframe-macos-wrapper/releases/latest/download/Start.Warframe.Setup.command)"
+```
+
+Todo lo demás pasa en diálogos normales de macOS (nombre, gráficos, contador de
+FPS): el asistente baja los scripts del proyecto (verificados por checksum), te
+manda a warframe.com a descargar tú mismo el instalador oficial, y construye
+**Warframe.app**. Al abrirla, el launcher oficial descarga el juego (~40 GB).
+Cerca del final macOS pide tu contraseña una vez, para permitir el multijugador en
+el firewall (cancelar solo omite ese paso).
+
+**¿Prefieres un archivo de doble clic?** Descarga `Start-Warframe-Setup.zip` del
+[último release](https://github.com/jgptrd/warframe-macos-wrapper/releases/latest),
+ábrelo y haz doble clic en `Start Warframe Setup.command`. macOS lo bloquea la
+primera vez (no está notarizado por Apple): ve a **Ajustes del Sistema →
+Privacidad y seguridad**, baja hasta el aviso, pulsa **Abrir igualmente** y vuelve
+a hacer doble clic.
 
 Necesitas: una Mac Apple Silicon (M1 o más nueva), macOS 14.6+, unos 60 GB libres y
 Rosetta 2 (`softwareupdate --install-rosetta --agree-to-license`).

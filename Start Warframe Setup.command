@@ -113,8 +113,8 @@ $(t 'Nombre' 'Name'): $NAME.app\n\
 $(t 'Gráficos' 'Graphics'): $RENDERER\n\
 FPS: $HUD_LABEL\n\
 $(t 'Instalador' 'Installer'): $(basename "$MSI")\n\n$(t \
-  'La descarga del juego tarda; puedes seguir el avance en esta ventana de Terminal.' \
-  'The game download takes a while; follow the progress in this Terminal window.')\" \
+  'La descarga del juego tarda; puedes seguir el avance en esta ventana de Terminal.\n\nAl final macOS pedirá tu contraseña UNA vez, para permitir el multijugador en el firewall. Ese paso se puede cancelar.' \
+  'The game download takes a while; follow the progress in this Terminal window.\n\nAt the end macOS asks for your password ONCE, to allow multiplayer through the firewall. That step can be cancelled.')\" \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Instalar' 'Install')\"} \
   default button 2 with icon caution" >/dev/null || bye
 
