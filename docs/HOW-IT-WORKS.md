@@ -9,7 +9,7 @@ This is the process `install.sh` automates. It was first done by hand on
 |---|---|---|
 | Rosetta 2 | Apple's x86-64 translator | The Wine engine and Warframe are Intel (x86-64) code |
 | Wine engine `WS12WineCX24.0.7_7` | Wine built by Sikarugir from CodeWeavers' open-source CrossOver 24.0.7 tree | Runs Windows programs on macOS |
-| Sikarugir template `1.0.27` | An `.app` shell (formerly Wineskin) with a launcher, settings in `Info.plist`, and graphics translators | Turns a Wine prefix into a normal Mac app |
+| Sikarugir template `1.0.31` | An `.app` shell (formerly Wineskin) with a launcher, settings in `Info.plist`, and graphics translators | Turns a Wine prefix into a normal Mac app |
 | DXMT | Open-source DirectX 10/11 → Metal translator | Warframe draws with DirectX 11 |
 | D3DMetal | Apple's DirectX 11/12 → Metal translator (from the Game Porting Toolkit) | Optional; enables DirectX 12 |
 | Warframe launcher | `Launcher.exe` from Digital Extremes | Downloads and updates the game |
@@ -27,7 +27,7 @@ that exact source, plus the DXMT and D3DMetal integration.
    `~/Library/Application Support/Sikarugir/{Template,Engines}`, the same cache
    Sikarugir Creator uses. Each file is checked against a pinned SHA-256 that matches
    the digest GitHub publishes for the release asset.
-3. **Assemble the app.** Extract the template (`Template-1.0.27.app`), extract the
+3. **Assemble the app.** Extract the template (`Template-1.0.31.app`), extract the
    engine (`wswine.bundle`), move the engine to `Contents/SharedSupport/wine`, move the
    app to `~/Applications/GameBridge/Warframe.app`, and set `CFBundleName`. Sikarugir's
    launcher assigns its own `CFBundleIdentifier` on first run (`com.sikarugir.<Name><n>`).
