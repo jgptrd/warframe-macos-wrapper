@@ -12,7 +12,7 @@ their authors at install time, on the user's own Mac.
 | DXMT | 3Shain | See <https://github.com/3Shain/dxmt> | Bundled in the Sikarugir template |
 | MoltenVK | Khronos Group | Apache-2.0 | Bundled in the Sikarugir template |
 | D3DMetal | Apple Inc. | Apple license (Game Porting Toolkit); not for commercial ports | Bundled in the Sikarugir template; only enabled by the user |
-| Warframe, its installer and launcher | Digital Extremes Ltd. | Proprietary; Warframe is a trademark of Digital Extremes | The installer is downloaded by the user from warframe.com (`Setup Warframe.command`) or from `content.warframe.com` (`install.sh`); the game itself by the official launcher |
+| Warframe, its installer and launcher | Digital Extremes Ltd. | Proprietary; Warframe is a trademark of Digital Extremes | The installer is downloaded by the user from warframe.com (`Start Warframe Setup.command`) or from `content.warframe.com` (`install.sh`); the game itself by the official launcher |
 | Warframe Lotus logo (app icon) | Digital Extremes Ltd. | Warframe and the Warframe logo are trademarks of Digital Extremes Ltd. | Not stored here: `install.sh` reads the icon out of the launcher's own exe, on the user's Mac, and sets it as the app icon |
 
 ## Optional integrations

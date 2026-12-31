@@ -47,7 +47,7 @@ En este repositorio no se guarda nada de Digital Extremes, Apple ni Sikarugir.
 ## Instalar
 
 **La forma fácil:** [descarga el último release](https://github.com/jgptrd/warframe-macos-wrapper/releases/latest) (el archivo `Warframe-macOS-Wrapper.zip`),
-descomprímelo y haz doble clic en **`Setup Warframe.command`**. Pregunta todo con
+descomprímelo y haz doble clic en **`Start Warframe Setup.command`**. Pregunta todo con
 ventanas normales de macOS (nombre, gráficos, contador de FPS), te lleva a
 warframe.com para que tú mismo descargues el instalador oficial, y luego instala.
 Si macOS dice que no puede abrir un archivo descargado de internet, haz clic

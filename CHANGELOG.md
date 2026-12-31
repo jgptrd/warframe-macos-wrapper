@@ -5,7 +5,7 @@
 ### Changed
 - Repository layout: everything the installer needs lives in `scripts/`
   (`scripts/install.sh`, `scripts/uninstall.sh`, `scripts/lib`, `scripts/tools`),
-  so an unzipped download is just `Setup Warframe.command` plus one folder. The
+  so an unzipped download is just `Start Warframe Setup.command` plus one folder. The
   release zip carries only that; docs and READMEs stay on GitHub.
 - Sikarugir template pinned at 1.0.31 (was 1.0.27): newer DXMT/D3DMetal/MoltenVK
   translators, verified by building and running a wrapper on macOS 27.3.
@@ -27,7 +27,7 @@
 - `install.sh` presets the launcher's DirectX version and starts the game in borderless
   fullscreen (exclusive fullscreen loops on DXMT).
 - `tools/status.sh`: engine, backend, game data size and launcher log.
-- `Setup Warframe.command`: double-click setup that asks name, graphics backend and
+- `Start Warframe Setup.command`: double-click setup that asks name, graphics backend and
   FPS counter in macOS dialogs (Spanish or English), opens warframe.com so the user
   downloads the official installer themselves, and runs the install with it.
 - `tools/hud.sh`: turn the in-game FPS counter (Metal HUD) on or off; `install.sh --hud`

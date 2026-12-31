@@ -17,7 +17,7 @@ page records what was tested, the results, and the defaults chosen from them.
 **Install.** `./scripts/install.sh` end to end on a clean Mac (wrapper build, Wine prefix,
 silent install of the official `Warframe.msi`, launcher reaches Warframe's servers);
 re-runs reuse the cached template and engine; it refuses to overwrite an existing
-app; unknown options are rejected. `Setup Warframe.command` end to end by
+app; unknown options are rejected. `Start Warframe Setup.command` end to end by
 double-click: dialogs in Spanish and English, the official installer downloaded by
 the user from warframe.com, file picker, full second install.
 
