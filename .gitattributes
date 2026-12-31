@@ -1,5 +1,8 @@
-# What "git archive" (the release zip) leaves out: the zip carries only what is
-# needed to install — Start Warframe Setup.command, scripts/ and the license files.
+# What "git archive" (the release zip) leaves out: the zip carries only the
+# scripts and the license files. The Setup command is published as its own
+# release asset and downloads this zip itself, so it stays out too (its
+# embedded SHA-256 of the zip would otherwise depend on itself).
+"Start Warframe Setup.command" export-ignore
 docs export-ignore
 README.md export-ignore
 README.es.md export-ignore

@@ -1,6 +1,8 @@
 #!/bin/bash
-# Friendly setup: double-click this file in Finder and answer a few questions
-# in normal macOS dialogs; it then runs ./scripts/install.sh in this Terminal window.
+# Friendly setup: double-click this file in Finder and answer a few questions in
+# normal macOS dialogs; it then runs the install in this Terminal window. The file
+# works alone: if scripts/ is not next to it, it downloads the project's scripts
+# from the matching GitHub release, checksum-verified, once.
 # Speaks Spanish when the Mac is set to Spanish, English otherwise.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,6 +23,39 @@ dlg "display dialog \"$(t \
   'This assistant builds Warframe.app with Wine and leaves the game ready.\n\n• Downloads the official Warframe launcher\n• The game needs about 40 GB\n• Apple Silicon Macs only (M1 or newer)\n\nUnofficial project, not affiliated with Digital Extremes.')\" \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Continuar' 'Continue')\"} \
   default button 2 with icon note" >/dev/null || bye
+
+# The scripts: next to this file (git clone, or the full release zip), or else
+# downloaded once from the same release this file came from, checksum-verified.
+WRAPPER_VERSION="0.1.0"
+ZIP_URL="https://github.com/jgptrd/warframe-macos-wrapper/releases/download/v${WRAPPER_VERSION}/Warframe-macOS-Wrapper.zip"
+ZIP_SHA256="193b372cdf2368155b6a47a48347140464831302836aca4f976c9abcbf05ec68"
+fail() {
+  dlg "display dialog \"$1\" with title \"$TITLE\" buttons {\"OK\"} default button 1 with icon stop" >/dev/null || true
+  exit 1
+}
+HERE="$(cd "$(dirname "$0")" && pwd)"
+if [ -x "$HERE/scripts/install.sh" ]; then
+  SCRIPTS_DIR="$HERE"
+else
+  SCRIPTS_DIR="$HOME/Library/Application Support/Warframe macOS Wrapper/$WRAPPER_VERSION"
+  if [ ! -x "$SCRIPTS_DIR/scripts/install.sh" ]; then
+    echo "$(t 'Descargando los scripts del proyecto (1 MB)…' 'Downloading the project scripts (1 MB)…')"
+    TMP=$(mktemp -d)
+    curl -fL --retry 3 --progress-bar -o "$TMP/wrapper.zip" "$ZIP_URL" || fail "$(t \
+      'No se pudieron descargar los scripts. Revisa tu conexión a internet e inténtalo de nuevo.' \
+      'The scripts could not be downloaded. Check your internet connection and try again.')"
+    if [ "$(shasum -a 256 "$TMP/wrapper.zip" | cut -d' ' -f1)" != "$ZIP_SHA256" ]; then
+      rm -rf "$TMP"
+      fail "$(t \
+        'La descarga no coincide con la versión publicada (SHA-256). Descarga este archivo otra vez desde los releases de github.com/jgptrd/warframe-macos-wrapper.' \
+        'The download does not match the published version (SHA-256). Download this file again from the releases at github.com/jgptrd/warframe-macos-wrapper.')"
+    fi
+    unzip -q "$TMP/wrapper.zip" -d "$TMP" && [ -x "$TMP/Warframe-macOS-Wrapper/scripts/install.sh" ] || { rm -rf "$TMP"; fail "$(t \
+      'El zip descargado no se pudo abrir.' 'The downloaded zip could not be opened.')"; }
+    mkdir -p "$(dirname "$SCRIPTS_DIR")" && rm -rf "$SCRIPTS_DIR" && mv "$TMP/Warframe-macOS-Wrapper" "$SCRIPTS_DIR"
+    rm -rf "$TMP"
+  fi
+fi
 
 # 2. App name
 NAME=$(dlg "text returned of (display dialog \"$(t \
@@ -84,7 +119,7 @@ $(t 'Instalador' 'Installer'): $(basename "$MSI")\n\n$(t \
   default button 2 with icon caution" >/dev/null || bye
 
 # shellcheck disable=SC2086  # HUD_FLAG is one optional flag
-./scripts/install.sh --yes --launch --name "$NAME" --renderer "$RENDERER" --msi "$MSI" $HUD_FLAG
+"$SCRIPTS_DIR/scripts/install.sh" --yes --launch --name "$NAME" --renderer "$RENDERER" --msi "$MSI" $HUD_FLAG
 
 dlg "display dialog \"$(t \
   'Instalación terminada. El launcher de Warframe se abrirá para descargar el juego.' \

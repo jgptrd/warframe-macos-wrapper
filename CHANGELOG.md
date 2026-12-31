@@ -4,9 +4,13 @@
 
 ### Changed
 - Repository layout: everything the installer needs lives in `scripts/`
-  (`scripts/install.sh`, `scripts/uninstall.sh`, `scripts/lib`, `scripts/tools`),
-  so an unzipped download is just `Start Warframe Setup.command` plus one folder. The
-  release zip carries only that; docs and READMEs stay on GitHub.
+  (`scripts/install.sh`, `scripts/uninstall.sh`, `scripts/lib`, `scripts/tools`).
+- The download is now ONE file: `Start Warframe Setup.command` (shipped as
+  `Start-Warframe-Setup.zip`). The command fetches the project's scripts from the
+  matching release itself, SHA-256-verified, into Application Support — or uses the
+  `scripts/` folder next to it when run from a clone or the full zip.
+- README trimmed to install + essentials; commands, options, backends and cleaning
+  notes moved to `docs/COMMANDS.md`.
 - Sikarugir template pinned at 1.0.31 (was 1.0.27): newer DXMT/D3DMetal/MoltenVK
   translators, verified by building and running a wrapper on macOS 27.3.
 - AVX notes in `docs/TESTING.md` and `docs/HOW-IT-WORKS.md` updated: from macOS 27
