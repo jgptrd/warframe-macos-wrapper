@@ -79,7 +79,7 @@ Logs worth knowing:
 - `Contents/SharedSupport/Logs/wfw-install.log`: the script's own log.
 - `Contents/SharedSupport/Logs/warframe-msi.log`: the Warframe installer log.
 - `Contents/SharedSupport/Logs/EE-<date>-<time>.log`: full game logs saved by
-  `tools/watch-log.sh` (the game itself overwrites `EE.log` on every launch).
+  `scripts/tools/watch-log.sh` (the game itself overwrites `EE.log` on every launch).
 - `…/prefix/drive_c/users/Sikarugir/AppData/Local/Warframe/Launcher.log`: the launcher
   log, including download progress.
 
@@ -119,7 +119,7 @@ Sikarugir's launcher also accepts `WSS-winecfg`, `WSS-regedit`, `WSS-cmd`,
   `install.sh` writes a starter `EE.cfg` with `Graphics.WindowMode=MODE_BORDERLESS` if the game has
   not created one yet. On D3DMetal exclusive fullscreen works but minimizes on every Cmd+Tab.
 - The launcher's DirectX choice is the registry value `HKCU\Software\Digital Extremes\Warframe\Launcher`
-  `GraphicsAPI` (0 = DirectX 11, 1 = DirectX 12). `install.sh` and `tools/renderer.sh` set it to match the backend.
+  `GraphicsAPI` (0 = DirectX 11, 1 = DirectX 12). `install.sh` and `scripts/tools/renderer.sh` set it to match the backend.
 - Metal HUD position: the wrapper's `CLI Custom Commands` key in `Info.plist` runs before Wine
   starts, so `export MTL_HUD_ALIGNMENT=…` there reaches the game. On macOS 15.7 the documented
   values (`topright`, `bottomleft`, …) are ignored; numbers work, and `20` puts the HUD on the

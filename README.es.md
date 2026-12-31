@@ -58,13 +58,13 @@ derecho en el archivo y elige **Abrir** una vez.
 ```bash
 git clone https://github.com/jgptrd/warframe-macos-wrapper.git
 cd warframe-macos-wrapper
-./install.sh
+./scripts/install.sh
 ```
 
 Después abre **Warframe.app** (Finder → tu carpeta de inicio → Aplicaciones → GameBridge),
 acepta la carpeta que propone el launcher y deja que descargue el juego.
 
-Opciones útiles (`./install.sh --help` muestra todas):
+Opciones útiles (`./scripts/install.sh --help` muestra todas):
 
 | Opción | Para qué |
 |---|---|
@@ -79,24 +79,24 @@ Opciones útiles (`./install.sh --help` muestra todas):
 | Opción | DirectX | Notas |
 |---|---|---|
 | **DXMT** (por defecto) | 11 | Código abierto y el más rápido en un Mac mini M4. El launcher queda en **DirectX 11** automáticamente. Puede trabarse un poco las primeras veces mientras compila shaders. |
-| **D3DMetal** | 11 y 12 | El traductor de Apple, incluido en la plantilla de Sikarugir. `tools/renderer.sh d3dmetal` pone el launcher en **DirectX 12**, que guarda caché de shaders: lento la primera vez, cerca de DXMT después. |
+| **D3DMetal** | 11 y 12 | El traductor de Apple, incluido en la plantilla de Sikarugir. `scripts/tools/renderer.sh d3dmetal` pone el launcher en **DirectX 12**, que guarda caché de shaders: lento la primera vez, cerca de DXMT después. |
 
 ```bash
-tools/renderer.sh            # ver cuál está activo
-tools/renderer.sh d3dmetal   # cambiar (aplica al abrir la app de nuevo)
-tools/renderer.sh dxmt
+scripts/tools/renderer.sh            # ver cuál está activo
+scripts/tools/renderer.sh d3dmetal   # cambiar (aplica al abrir la app de nuevo)
+scripts/tools/renderer.sh dxmt
 ```
 
 ## Estado, registros y desinstalar
 
 ```bash
-tools/status.sh              # motor, gráficos, tamaño descargado, últimas líneas del launcher
-tools/hud.sh on              # muestra el contador de FPS (Metal HUD); "off" lo oculta
-tools/firewall.sh allow        # regla permanente del firewall: adiós al diálogo de "conexiones entrantes"
-tools/watch-log.sh           # sigue el registro del juego en vivo mientras juegas (--all para ver todo);
+scripts/tools/status.sh              # motor, gráficos, tamaño descargado, últimas líneas del launcher
+scripts/tools/hud.sh on              # muestra el contador de FPS (Metal HUD); "off" lo oculta
+scripts/tools/firewall.sh allow        # regla permanente del firewall: adiós al diálogo de "conexiones entrantes"
+scripts/tools/watch-log.sh           # sigue el registro del juego en vivo mientras juegas (--all para ver todo);
                              # también guarda el registro completo, que el juego borra al iniciar
-./uninstall.sh               # manda Warframe.app (con el juego dentro) a la Papelera
-./uninstall.sh --delete      # lo borra para siempre
+./scripts/uninstall.sh               # manda Warframe.app (con el juego dentro) a la Papelera
+./scripts/uninstall.sh --delete      # lo borra para siempre
 ```
 
 ## Programas de limpieza

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Friendly setup: double-click this file in Finder and answer a few questions
-# in normal macOS dialogs; it then runs ./install.sh in this Terminal window.
+# in normal macOS dialogs; it then runs ./scripts/install.sh in this Terminal window.
 # Speaks Spanish when the Mac is set to Spanish, English otherwise.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,16 +31,16 @@ NAME=${NAME//\//-}; [ -n "$NAME" ] || NAME="Warframe"
 
 # 3. Graphics backend
 BTN=$(dlg "button returned of (display dialog \"$(t \
-  '¿Qué gráficos usar?\n\nDXMT es el más rápido y el recomendado. D3DMetal es el traductor de Apple (DirectX 12); se puede cambiar después con tools/renderer.sh.' \
-  'Which graphics backend?\n\nDXMT is the fastest and the recommended one. D3DMetal is the Apple translator (DirectX 12); you can switch later with tools/renderer.sh.')\" \
+  '¿Qué gráficos usar?\n\nDXMT es el más rápido y el recomendado. D3DMetal es el traductor de Apple (DirectX 12); se puede cambiar después con scripts/tools/renderer.sh.' \
+  'Which graphics backend?\n\nDXMT is the fastest and the recommended one. D3DMetal is the Apple translator (DirectX 12); you can switch later with scripts/tools/renderer.sh.')\" \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"D3DMetal\", \"DXMT $(t '(recomendado)' '(recommended)')\"} \
   default button 3)") || bye
 RENDERER=dxmt; case "$BTN" in D3DMetal) RENDERER=d3dmetal ;; esac
 
 # 4. FPS counter
 BTN=$(dlg "button returned of (display dialog \"$(t \
-  '¿Mostrar el contador de FPS (Metal HUD) dentro del juego?\n\nSe puede cambiar después con tools/hud.sh.' \
-  'Show the FPS counter (Metal HUD) in the game?\n\nYou can change this later with tools/hud.sh.')\" \
+  '¿Mostrar el contador de FPS (Metal HUD) dentro del juego?\n\nSe puede cambiar después con scripts/tools/hud.sh.' \
+  'Show the FPS counter (Metal HUD) in the game?\n\nYou can change this later with scripts/tools/hud.sh.')\" \
   with title \"$TITLE\" buttons {\"$(t 'Cancelar' 'Cancel')\", \"$(t 'Mostrar' 'Show')\", \"$(t 'Ocultar' 'Hide')\"} \
   default button 3)") || bye
 HUD_FLAG=""; [ "$BTN" = "$(t 'Mostrar' 'Show')" ] && HUD_FLAG="--hud"
@@ -84,7 +84,7 @@ $(t 'Instalador' 'Installer'): $(basename "$MSI")\n\n$(t \
   default button 2 with icon caution" >/dev/null || bye
 
 # shellcheck disable=SC2086  # HUD_FLAG is one optional flag
-./install.sh --yes --launch --name "$NAME" --renderer "$RENDERER" --msi "$MSI" $HUD_FLAG
+./scripts/install.sh --yes --launch --name "$NAME" --renderer "$RENDERER" --msi "$MSI" $HUD_FLAG
 
 dlg "display dialog \"$(t \
   'Instalación terminada. El launcher de Warframe se abrirá para descargar el juego.' \

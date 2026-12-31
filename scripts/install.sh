@@ -12,7 +12,7 @@ usage() {
   cat <<EOF
 Unofficial Warframe wrapper for macOS — installer (v$WFW_VERSION)
 
-Usage: ./install.sh [options]
+Usage: ./scripts/install.sh [options]
 
   --name NAME        App name (default: $APP_NAME → $APP_NAME.app)
   --dir DIR          Folder for the app (default: $APP_DIR)
@@ -82,7 +82,7 @@ FREE="$(free_gb)"
 if [ "$FREE" -lt "$MIN_FREE_GB" ]; then
   warn "Only $FREE GB free. A full Warframe download needs about $MIN_FREE_GB GB."
 fi
-[ ! -e "$APP_PATH" ] || die "$APP_PATH already exists. Pick another --name, or remove it first with ./uninstall.sh"
+[ ! -e "$APP_PATH" ] || die "$APP_PATH already exists. Pick another --name, or remove it first with ./scripts/uninstall.sh"
 ok "macOS $OS_VERSION ($ARCH), $FREE GB free"
 
 cat <<EOF
@@ -110,7 +110,7 @@ cleanup() {
   rm -rf "$WORK"
   if [ "$rc" -ne 0 ] && [ "$APP_CREATED" = 1 ]; then
     warn "Install did not finish. Logs: $APP_LOGS"
-    warn "To remove the partial app: ./uninstall.sh --name \"$APP_NAME\" --dir \"$APP_DIR\""
+    warn "To remove the partial app: ./scripts/uninstall.sh --name \"$APP_NAME\" --dir \"$APP_DIR\""
   fi
 }
 trap cleanup EXIT
@@ -180,9 +180,8 @@ else
   warn "Could not preset the launcher's DirectX setting; choose it in the launcher settings."
 fi
 preset_borderless && ok "Game starts in borderless fullscreen"
-if [ -f "$ROOT/assets/Warframe.icns" ]; then
-  cp "$ROOT/assets/Warframe.icns" "$APP_CONTENTS/Resources/Configure.icns" &&
-    touch "$APP_PATH" && ok "App icon: Warframe Lotus"
+if "$ROOT/tools/icon.sh" from-exe --name "$APP_NAME" --dir "$APP_DIR" >/dev/null 2>&1; then
+  ok "App icon taken from the launcher's exe"
 fi
 mole_protect
 if ! "$ROOT/tools/firewall.sh" allow --name "$APP_NAME" --dir "$APP_DIR"; then
@@ -200,8 +199,8 @@ Next:
   3. The launcher is already set to the right DirectX version and the game to
      borderless fullscreen. Avoid exclusive fullscreen (it loops on DXMT).
 
-Switch graphics backend:  tools/renderer.sh d3dmetal   (or dxmt)
-Check progress and logs:  tools/status.sh
+Switch graphics backend:  scripts/tools/renderer.sh d3dmetal   (or dxmt)
+Check progress and logs:  scripts/tools/status.sh
 EOF
   [ "$LAUNCH" = 1 ] && open "$APP_PATH"
 fi

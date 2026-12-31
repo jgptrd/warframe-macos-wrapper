@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() {
   cat <<EOF
-Usage: tools/hud.sh [status|on|off] [--name NAME] [--dir DIR]
+Usage: scripts/tools/hud.sh [status|on|off] [--name NAME] [--dir DIR]
 
   status     Show whether the FPS counter is on (default)
   on         Show the FPS counter (Metal performance HUD) in the game

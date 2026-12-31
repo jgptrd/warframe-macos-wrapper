@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   cat <<EOF
-Usage: ./uninstall.sh [options]
+Usage: ./scripts/uninstall.sh [options]
 
   --name NAME      App name (default: $APP_NAME)
   --dir DIR        Folder of the app (default: $APP_DIR)

@@ -18,7 +18,7 @@ SAVE=1
 KEEP_SAVED=10
 usage() {
   cat <<EOF
-Usage: tools/watch-log.sh [--name NAME] [--dir DIR] [--all] [--no-save]
+Usage: scripts/tools/watch-log.sh [--name NAME] [--dir DIR] [--all] [--no-save]
 
   --all      show every line instead of the filtered view
   --no-save  do not save a copy of the full log

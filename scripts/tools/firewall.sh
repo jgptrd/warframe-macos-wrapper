@@ -14,7 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() {
   cat <<EOF
-Usage: tools/firewall.sh [allow|status] [--name NAME] [--dir DIR]
+Usage: scripts/tools/firewall.sh [allow|status] [--name NAME] [--dir DIR]
 
   allow    Add a permanent firewall rule for the app's wine-preloader
            (asks for your administrator password once)
@@ -46,7 +46,7 @@ if [ "$ACTION" = "status" ]; then
   if fw_on; then
     echo "macOS firewall: on"
     echo "If games keep asking to accept incoming connections, run:"
-    echo "  tools/firewall.sh allow --name \"$APP_NAME\""
+    echo "  scripts/tools/firewall.sh allow --name \"$APP_NAME\""
   else
     echo "macOS firewall: off (games will not be asked)"
   fi
@@ -63,6 +63,6 @@ if /usr/bin/osascript -e "do shell script \"$SFW --add '$PRELOADER' && $SFW --un
   ok "Firewall rule added: games in this wrapper accept connections without asking."
 else
   warn "Skipped. macOS will keep asking when a game listens for other players."
-  warn "Run later: tools/firewall.sh allow --name \"$APP_NAME\""
+  warn "Run later: scripts/tools/firewall.sh allow --name \"$APP_NAME\""
   exit 1
 fi

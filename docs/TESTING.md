@@ -14,7 +14,7 @@ page records what was tested, the results, and the defaults chosen from them.
 
 ## What was tested and passed
 
-**Install.** `./install.sh` end to end on a clean Mac (wrapper build, Wine prefix,
+**Install.** `./scripts/install.sh` end to end on a clean Mac (wrapper build, Wine prefix,
 silent install of the official `Warframe.msi`, launcher reaches Warframe's servers);
 re-runs reuse the cached template and engine; it refuses to overwrite an existing
 app; unknown options are rejected. `Setup Warframe.command` end to end by
@@ -28,9 +28,9 @@ verified in the logs: launcher finished cleanly and the game relaunched on DXMT,
 DirectX 11, borderless, with zero graphics errors). Backends: DXMT (DirectX 11) and D3DMetal (DirectX 11
 and 12), each confirmed really in use by inspecting the game process.
 
-**Tools.** `tools/status.sh`, `tools/renderer.sh` (switch verified on the next
-launch), `tools/hud.sh` on/off, `tools/watch-log.sh` (live filter plus full saved
-copy per session), `./uninstall.sh` to the Trash and `--delete`, and the Mole
+**Tools.** `scripts/tools/status.sh`, `scripts/tools/renderer.sh` (switch verified on the next
+launch), `scripts/tools/hud.sh` on/off, `scripts/tools/watch-log.sh` (live filter plus full saved
+copy per session), `./scripts/uninstall.sh` to the Trash and `--delete`, and the Mole
 whitelist protecting the launcher and game data.
 
 ## Performance
@@ -57,9 +57,9 @@ macOS's per-user cache folder) and loading screens.
 
 | Default | Reason |
 |---|---|
-| **DXMT + DirectX 11** | Fastest in every comparison above. `install.sh` and `tools/renderer.sh` preset the launcher's DirectX version to match the backend |
+| **DXMT + DirectX 11** | Fastest in every comparison above. `install.sh` and `scripts/tools/renderer.sh` preset the launcher's DirectX version to match the backend |
 | **Borderless fullscreen** | Exclusive fullscreen loops at 800×600 on DXMT and minimizes on every Cmd+Tab on D3DMetal; `install.sh` writes a starter `EE.cfg` with Borderless |
-| **FPS counter off** | Most players don't want it; `tools/hud.sh on` or `install.sh --hud` enables it |
+| **FPS counter off** | Most players don't want it; `scripts/tools/hud.sh on` or `install.sh --hud` enables it |
 | **Retina mode off** | On an M4 the native-resolution image costs ~3× per frame and FSR does not recover it; worth revisiting on Pro/Max GPUs |
 | **Game install folder: the launcher's own default** | Under Wine the launcher proposes `C:\windows\Warframe` (inside the app bundle either way); the launcher asks, so it is the user's choice at install time and the script does not preset it |
 | **Wine's `+loaddll` debug channel kept** | It only prints when a DLL loads (mostly at startup), so it has no measurable in-game cost, and it is what shows which renderer DLLs were really loaded |

@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() {
   cat <<EOF
-Usage: tools/renderer.sh [status|dxmt|d3dmetal] [--name NAME] [--dir DIR]
+Usage: scripts/tools/renderer.sh [status|dxmt|d3dmetal] [--name NAME] [--dir DIR]
 
   status     Show the current backend (default)
   dxmt       Open-source DirectX 11 → Metal. Use DirectX 11 in the launcher.

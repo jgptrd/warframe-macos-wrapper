@@ -3,6 +3,10 @@
 ## 0.1.0 — 2026-12-31
 
 ### Changed
+- Repository layout: everything the installer needs lives in `scripts/`
+  (`scripts/install.sh`, `scripts/uninstall.sh`, `scripts/lib`, `scripts/tools`),
+  so an unzipped download is just `Setup Warframe.command` plus one folder. The
+  release zip carries only that; docs and READMEs stay on GitHub.
 - Sikarugir template pinned at 1.0.31 (was 1.0.27): newer DXMT/D3DMetal/MoltenVK
   translators, verified by building and running a wrapper on macOS 27.3.
 - AVX notes in `docs/TESTING.md` and `docs/HOW-IT-WORKS.md` updated: from macOS 27
@@ -28,9 +32,10 @@
   downloads the official installer themselves, and runs the install with it.
 - `tools/hud.sh`: turn the in-game FPS counter (Metal HUD) on or off; `install.sh --hud`
   turns it on at install time (off by default).
-- `assets/Warframe.icns`: the Warframe Lotus logo as the app icon (transparent
-  background, all macOS sizes); `install.sh` applies it to the wrapper. See
-  `THIRD_PARTY.md` for the trademark notice.
+- App icon: `scripts/tools/icon.sh` reads the Lotus icon out of the launcher's own
+  exe on the user's Mac (`scripts/lib/exe-icon.py`, a stdlib PE resource parser) and
+  `install.sh` applies it; no image is stored in the repository. The tool also
+  accepts any image. See `THIRD_PARTY.md` for the trademark notice.
 - READMEs: screenshot of the launcher running on macOS (`docs/images/launcher.png`).
 - `uninstall.sh`: moves the app to the Trash (or `--delete`), optional cache purge.
 - `tools/watch-log.sh`: follows the game's `EE.log` live, filtered to graphics,

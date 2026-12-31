@@ -1,0 +1,8 @@
+# What "git archive" (the release zip) leaves out: the zip carries only what is
+# needed to install — Setup Warframe.command, scripts/ and the license files.
+docs export-ignore
+README.md export-ignore
+README.es.md export-ignore
+CHANGELOG.md export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

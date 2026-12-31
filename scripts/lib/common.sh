@@ -76,6 +76,7 @@ require_app() {
 PLISTBUDDY=/usr/libexec/PlistBuddy
 
 plist_get() { "$PLISTBUDDY" -c "Print ':$1'" "$APP_PLIST" 2>/dev/null; }
+get_program()       { plist_get "Program Name and Path"; }
 
 plist_set_string() {
   "$PLISTBUDDY" -c "Set ':$1' '$2'" "$APP_PLIST" 2>/dev/null ||

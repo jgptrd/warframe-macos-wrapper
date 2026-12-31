@@ -1,20 +1,19 @@
 # Third-party components
 
-This repository contains only original scripts and documentation (MIT, see `LICENSE`),
-plus one third-party image: the Warframe Lotus logo (`assets/Warframe.icns`), used
-as the app icon. None of the other components below are stored here. `install.sh`
-downloads them from their authors at install time, on the user's own Mac.
+This repository contains only original scripts and documentation (MIT, see `LICENSE`).
+None of the components below are stored here. `install.sh` downloads them from
+their authors at install time, on the user's own Mac.
 
 | Component | Author | License | How it is obtained |
 |---|---|---|---|
 | Wine | The Wine project | LGPL-2.1-or-later | Part of the engine below |
 | CrossOver open-source tree (24.0.7) | CodeWeavers | LGPL-2.1-or-later (Wine parts); sources at <https://www.codeweavers.com/crossover/source> | The engine below is built from it |
-| Sikarugir template `Template-1.0.27` and engine `WS12WineCX24.0.7_7` | Sikarugir project (Gcenx and contributors) | No license file published in their repositories | Downloaded from <https://github.com/Sikarugir-App/Template> and <https://github.com/Sikarugir-App/Engines> releases |
+| Sikarugir template `Template-1.0.31` and engine `WS12WineCX24.0.7_7` | Sikarugir project (Gcenx and contributors) | No license file published in their repositories | Downloaded from <https://github.com/Sikarugir-App/Template> and <https://github.com/Sikarugir-App/Engines> releases |
 | DXMT | 3Shain | See <https://github.com/3Shain/dxmt> | Bundled in the Sikarugir template |
 | MoltenVK | Khronos Group | Apache-2.0 | Bundled in the Sikarugir template |
 | D3DMetal | Apple Inc. | Apple license (Game Porting Toolkit); not for commercial ports | Bundled in the Sikarugir template; only enabled by the user |
 | Warframe, its installer and launcher | Digital Extremes Ltd. | Proprietary; Warframe is a trademark of Digital Extremes | The installer is downloaded by the user from warframe.com (`Setup Warframe.command`) or from `content.warframe.com` (`install.sh`); the game itself by the official launcher |
-| Warframe Lotus logo (`assets/Warframe.icns`) | Digital Extremes Ltd. | Warframe and the Warframe logo are trademarks of Digital Extremes Ltd.; used non-commercially as this fan project's app icon | Stored in this repository; `install.sh` copies it into the wrapper as the app icon |
+| Warframe Lotus logo (app icon) | Digital Extremes Ltd. | Warframe and the Warframe logo are trademarks of Digital Extremes Ltd. | Not stored here: `install.sh` reads the icon out of the launcher's own exe, on the user's Mac, and sets it as the app icon |
 
 ## Optional integrations
 
